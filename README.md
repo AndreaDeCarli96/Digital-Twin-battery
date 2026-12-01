@@ -56,5 +56,3 @@ Il grafico finale (`risultati_digital_twin.png`) mostra tensione misurata e prev
 
 - I dati sono sintetici e generati con lo stesso modello usato per la stima, quindi la calibrazione è favorita. Un passo successivo è provare il twin su misure reali.
 - La curva OCV è assunta nota e fissa; il SOC iniziale è fissato a 0.9.
-- Non sono modellati temperatura, isteresi e dipendenza dei parametri dal SOC.
-- La ricalibrazione è fatta in blocco sui dati di una sessione; si potrebbe passare a una stima ricorsiva (ad esempio un filtro di Kalman) per seguire l'invecchiamento in tempo reale.
