@@ -17,9 +17,9 @@ La batteria è rappresentata con:
 **Parametri del modello:** `q_ah` (capacità in Ah), `r0`, `r1`, `c1`.
 
 **Equazioni** (passo di integrazione Δt = 1 s, corrente positiva in scarica):
-SOC(k+1) = SOC(k) - I * Δt / (Q * 3600)
-V1(k+1) = V1(k) + Δt * (I / C1 - V1 / τ) con τ = R1 * C1
-V(k) = OCV(SOC) - I * R0 - V1
+- SOC(k+1) = SOC(k) - I * Δt / (Q * 3600)
+- V1(k+1) = V1(k) + Δt * (I / C1 - V1 / τ) con τ = R1 * C1
+- V(k) = OCV(SOC) - I * R0 - V1
 
 
 La curva `OCV(SOC)` è definita per punti (da 3.00 V a SOC = 0 fino a 4.15 V a SOC = 1, tipica di una cella agli ioni di litio) e interpolata linearmente con `np.interp`.
