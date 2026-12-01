@@ -1,3 +1,26 @@
+# Digital Twin di una Batteria
+
+Modello che simula la tensione ai morsetti a partire dalla corrente, si calibra sui dati misurati e si accorge quando la batteria è invecchiata, così da poter essere ricalibrato.
+
+I dati "di campo" sono simulati (sistema reale + rumore di misura), quindi il notebook è **autonomo** e non richiede file esterni.
+
+---
+
+## Modello: circuito equivalente di Thevenin del primo ordine
+
+La batteria è rappresentata con:
+
+- un **generatore di tensione a vuoto (OCV)** che dipende dallo stato di carica (SOC)
+- una **resistenza in serie (R0)**
+- un **parallelo R1 // C1** che descrive la risposta dinamica (polarizzazione)
+
+**Parametri del modello:** `q_ah` (capacità in Ah), `r0`, `r1`, `c1`.
+
+**Equazioni** (passo di integrazione Δt = 1 s, corrente positiva in scarica):
+SOC(k+1) = SOC(k) - I * Δt / (Q * 3600)
+V1(k+1) = V1(k) + Δt * (I / C1 - V1 / τ) con τ = R1 * C1
+V(k) = OCV(SOC) - I * R0 - V1
+
 
 La curva `OCV(SOC)` è definita per punti (da 3.00 V a SOC = 0 fino a 4.15 V a SOC = 1, tipica di una cella agli ioni di litio) e interpolata linearmente con `np.interp`.
 
